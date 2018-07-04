@@ -8,12 +8,17 @@ Here is some info on outputting source maps with scssphp. Source Maps are useful
     include_once('scss.inc.php');
     $scss = new \Leafo\ScssPhp\Compiler();
 
-    $scss->setSourceMap((int)SCSS_COMPILER_MAP);  // 0=no .map; 1=inline .map; 2=output .map file
+    $scss->setSourceMap(Compiler::SOURCE_MAP_FILE);  // SOURCE_MAP_NONE, SOURCE_MAP_INLINE, or SOURCE_MAP_FILE
     $scss->setSourceMapOptions(array(
+        // absolute path to write .map file
         'sourceMapWriteTo'  => '/srv/www/tmp/css/' . str_replace("/", "_", $scss_fname) . ".map",
+        // relative or full url to the above .map file
         'sourceMapURL'      => '/tmp/css/' . str_replace("/", "_", $scss_fname) . ".map",
+        // (optional) relative or full url to the .css file
         'sourceMapFilename' => $css_fname,  // url location of .css file
+        // partial path (server root) removed (normalized) to create a relative url
         'sourceMapBasepath' => '/srv/www',  // difference between file & url locations, removed from ALL source files in .map
+        // (optional) prepended to 'source' field entries for relocating source files
         'sourceRoot'        => '/',
     ));
 
